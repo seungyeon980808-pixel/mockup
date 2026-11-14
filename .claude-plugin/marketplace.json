@@ -1,0 +1,17 @@
+{
+  "name": "mockup",
+  "owner": {
+    "name": "seungyeon980808-pixel"
+  },
+  "plugins": [
+    {
+      "name": "mockup",
+      "source": "./",
+      "description": "화면을 고치기 전에 HTML 시안을 먼저 보여 주는 스킬 (비교·인터랙티브 시안, 뱃지, 코멘트, Claude에게 복사)",
+      "version": "1.0.0"
+    }
+  ],
+  "metadata": {
+    "description": "화면을 고치기 전에 HTML 시안을 먼저 보여 주는 Claude Code 스킬"
+  }
+}

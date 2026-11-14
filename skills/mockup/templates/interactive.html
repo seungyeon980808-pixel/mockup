@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메모 공유 흐름 · 인터랙티브 시안</title>
+<style>
+/* ── 시안 속 앱 화면 CSS ── */
+.app{font:14px/1.5 -apple-system,sans-serif;background:#fafafa;color:#222;min-height:300px;position:relative}
+.app .top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e5e5e5;background:#fff}
+.app .top b{margin-right:auto}
+.app .btn{border:1px solid #d6d6d6;background:#fff;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+.app .btn.pri{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.app .body{padding:16px}
+.app .sheet{position:absolute;inset:auto 0 0 0;background:#fff;border-top:1px solid #ddd;border-radius:14px 14px 0 0;padding:16px;box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+.app .row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.app input{flex:1;border:1px solid #d6d6d6;border-radius:6px;padding:6px 9px;font:inherit}
+.app .ok{color:#1a7f37;font-weight:600}
+</style>
+</head>
+<body>
+<main class="mk-page">
+  <header class="mk-head">
+    <h1>메모 공유 흐름</h1>
+    <p>공유 단추를 누른 뒤 링크를 복사하기까지 세 단계를 눌러 볼 수 있습니다.</p>
+    <p class="mk-meta">2026-11-14 · 인터랙티브 시안 · 앱 안 단추를 직접 누르거나 위 단계 단추를 쓰세요</p>
+  </header>
+
+  <section class="mk-sec">
+    <h2>공유 흐름</h2>
+    <!-- 단계 단추: data-show="묶음:이름" ↔ 화면: data-view="묶음:이름". 앱 안 단추에도 data-show를 달면 진짜처럼 넘어간다. -->
+    <div class="mk-tabs">
+      <button data-show="flow:1" class="mk-on">① 메모 화면</button>
+      <button data-show="flow:2">② 공유 창</button>
+      <button data-show="flow:3">③ 복사됨</button>
+    </div>
+    <div class="mk-frame app" style="max-width:420px">
+      <div class="top"><b>회의 메모</b><button class="btn pri" data-show="flow:2" data-badge="1" data-note="공유를 ⋯ 메뉴에서 꺼내 막대에 바로 둠.">공유</button></div>
+      <div class="body">목요일 회의: 발표 순서 정하기…</div>
+
+      <div data-view="flow:2" class="sheet">
+        <b>링크로 공유</b>
+        <div class="row"><input value="memo.app/s/8f2k" readonly><button class="btn pri" data-show="flow:3" data-badge="2" data-note="링크를 만들자마자 복사 단추를 보여 줌. 지금은 「링크 만들기」를 한 번 더 눌러야 함.">복사</button></div>
+        <div class="row"><label><input type="checkbox" style="flex:none"> 보기만 허용</label></div>
+      </div>
+      <div data-view="flow:3" class="sheet">
+        <div class="ok" data-badge="3" data-note="복사가 되면 창 안에서 바로 알려 줌. 1.5초 뒤 창이 닫힘.">✓ 링크를 복사했어요</div>
+        <div class="row"><button class="btn" data-show="flow:1">닫기</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-sec mk-ask">
+    <h2>판단 부탁할 것</h2>
+    <ol>
+      <li>③ 뒤에 창이 저절로 닫혀도 될까요, 「닫기」를 눌러야 할까요?</li>
+    </ol>
+  </section>
+
+  <section class="mk-sec" data-mk-legend></section>
+</main>
+<!-- mockup-kit -->
+</body>
+</html>

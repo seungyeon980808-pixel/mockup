@@ -1,0 +1,91 @@
+/* mockup kit — 시안 바깥 틀(mk-*)과 부품 모양. 시안 속 앱 화면은 .mk-frame 안에서 자기 CSS로 그린다. */
+:root{
+  --mk-bg:#f4f4f2;--mk-surface:#fff;--mk-ink:#1d1d1f;--mk-ink2:#5f6368;--mk-line:#e2e2de;
+  --mk-badge:#f5c518;--mk-badge-ink:#141414;--mk-pin:#e5487a;--mk-accent:#2f6fed;
+  --mk-font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --mk-bg:#121315;--mk-surface:#1b1c1f;--mk-ink:#ececec;--mk-ink2:#9aa0a6;--mk-line:#2c2e33;--mk-accent:#6f9bff;}}
+:root[data-theme="dark"]{--mk-bg:#121315;--mk-surface:#1b1c1f;--mk-ink:#ececec;--mk-ink2:#9aa0a6;--mk-line:#2c2e33;--mk-accent:#6f9bff;}
+
+/* ---------- 페이지 틀 ---------- */
+body{margin:0;background:var(--mk-bg);color:var(--mk-ink);font:15px/1.6 var(--mk-font);padding-bottom:96px}
+.mk-page{max-width:1320px;margin:0 auto;padding:32px 16px}
+.mk-head h1{font-size:24px;line-height:1.3;margin:0 0 6px}
+.mk-head p{margin:0;color:var(--mk-ink2)}
+.mk-meta{font-size:13px;color:var(--mk-ink2)}
+.mk-sec{background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:14px;padding:20px;margin:20px 0}
+.mk-sec>h2{font-size:18px;margin:0 0 4px}
+.mk-sec>p.mk-lead{margin:0 0 14px;color:var(--mk-ink2)}
+.mk-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.mk-compare.mk-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.mk-compare,.mk-compare.mk-3{grid-template-columns:1fr}}
+[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--mk-ink2);margin:0 0 6px}
+.mk-col[data-label]{min-width:0}
+.mk-frame{position:relative;border:1px solid var(--mk-line);border-radius:10px;overflow:hidden;background:#fff;color:#111}
+.mk-cap{font-size:13px;color:var(--mk-ink2);margin:8px 0 0}
+.mk-note{font-size:13px;color:var(--mk-ink2)}
+.mk-ask ol{margin:8px 0 0;padding-left:22px}
+.mk-ask li{margin:6px 0}
+.mk-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.mk-tabs [data-show]{font:600 13px var(--mk-font);padding:6px 12px;border-radius:999px;border:1px solid var(--mk-line);background:transparent;color:var(--mk-ink);cursor:pointer}
+.mk-tabs [data-show].mk-on{background:var(--mk-ink);color:var(--mk-bg);border-color:var(--mk-ink)}
+[data-option]{border-radius:10px;transition:box-shadow .15s}
+[data-option].mk-picked{box-shadow:0 0 0 3px var(--mk-accent)}
+[hidden]{display:none!important}
+
+/* ---------- 뱃지·핀·고르기 ---------- */
+.mk-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:2147483000}
+.mk-badge{position:absolute;transform:translate(-45%,-45%);min-width:22px;height:22px;padding:0 6px;border-radius:11px;border:0;
+  background:var(--mk-badge);color:var(--mk-badge-ink);font:800 12px/22px var(--mk-font);text-align:center;cursor:pointer;
+  box-shadow:0 0 0 2px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.35)}
+.mk-badge-inline{position:static;transform:none;display:inline-block;box-shadow:none;cursor:default}
+.mk-pin{position:absolute;transform:translate(-55%,-45%);width:22px;height:22px;border-radius:11px 11px 11px 2px;border:0;
+  background:var(--mk-pin);color:#fff;font:800 11px/22px var(--mk-font);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.mk-layer>*{white-space:nowrap;box-sizing:border-box}
+.mk-opt{position:absolute;transform:translate(-100%,-4px);margin:0;font:700 12px var(--mk-font);padding:5px 10px;border-radius:999px;
+  border:1px solid var(--mk-line);background:var(--mk-surface);color:var(--mk-ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.mk-opt.mk-on{background:var(--mk-accent);border-color:var(--mk-accent);color:#fff}
+.mk-flash{animation:mk-flash 1.2s ease}
+@keyframes mk-flash{0%,60%{outline:3px solid var(--mk-badge);outline-offset:3px}100%{outline:3px solid transparent;outline-offset:3px}}
+
+/* ---------- 뱃지 설명 표 ---------- */
+.mk-legend{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.mk-legend th{text-align:left;font-size:12px;color:var(--mk-ink2);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--mk-line)}
+.mk-legend td{padding:8px 10px;border-bottom:1px solid var(--mk-line);vertical-align:top}
+.mk-legend td:first-child{width:48px}.mk-legend td:nth-child(2){width:30%;color:var(--mk-ink2)}
+.mk-legend tbody tr{cursor:pointer}.mk-legend tbody tr:hover{background:color-mix(in srgb,var(--mk-badge) 12%,transparent)}
+
+/* ---------- 코멘트 모드 ---------- */
+.mk-commenting body *:not(.mk-ui):not(.mk-ui *){cursor:crosshair!important}
+.mk-hover{position:absolute;z-index:2147482990;pointer-events:none;outline:2px dashed var(--mk-pin);outline-offset:1px;border-radius:4px;
+  background:color-mix(in srgb,var(--mk-pin) 8%,transparent)}
+.mk-pop{position:absolute;z-index:2147483200;background:var(--mk-surface);color:var(--mk-ink);border:1px solid var(--mk-line);border-radius:12px;
+  padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 var(--mk-font);box-sizing:border-box}
+.mk-pop-k{font-size:12px;color:var(--mk-ink2);margin-bottom:4px}
+.mk-pop-t{margin-bottom:8px;white-space:pre-wrap}
+.mk-quote{font-weight:600}
+.mk-pop textarea{width:100%;box-sizing:border-box;font:14px/1.5 var(--mk-font);border:1px solid var(--mk-line);border-radius:8px;padding:8px;
+  background:var(--mk-bg);color:var(--mk-ink);resize:vertical}
+.mk-pop-btns{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+.mk-ui button{font:600 13px var(--mk-font)}
+.mk-pop-btns button,.mk-bar button{padding:7px 12px;border-radius:999px;border:1px solid var(--mk-line);background:transparent;color:var(--mk-ink);cursor:pointer}
+.mk-ui .mk-primary{background:var(--mk-ink);color:var(--mk-bg);border-color:var(--mk-ink)}
+.mk-ui .mk-ghost{border-color:transparent}
+
+/* ---------- 하단 막대 ---------- */
+.mk-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483100;display:flex;align-items:center;gap:6px;
+  max-width:calc(100vw - 32px);box-sizing:border-box;padding:6px;border-radius:999px;background:var(--mk-surface);border:1px solid var(--mk-line);
+  box-shadow:0 8px 30px rgba(0,0,0,.18);font-family:var(--mk-font)}
+.mk-bar button{white-space:nowrap}
+.mk-bar button.mk-on{background:var(--mk-pin);border-color:var(--mk-pin);color:#fff}
+.mk-bar button.mk-has::after{content:" •";color:var(--mk-pin)}
+.mk-bar .mk-icon{border-color:transparent;color:var(--mk-ink2);padding:7px 9px}
+.mk-sep{width:1px;height:20px;background:var(--mk-line);margin:0 2px}
+.mk-hint{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;
+  background:var(--mk-pin);color:#fff;padding:4px 10px;border-radius:999px}
+.mk-bar .mk-short{display:none}
+@media (max-width:560px){.mk-bar{gap:2px}.mk-bar button{padding:7px 9px}.mk-bar .mk-long{display:none}.mk-bar .mk-short{display:inline}}
+.mk-toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:2147483300;background:var(--mk-ink);color:var(--mk-bg);
+  padding:8px 14px;border-radius:999px;font:600 13px var(--mk-font)}
+@media print{.mk-ui{display:none!important}body{padding-bottom:0}}

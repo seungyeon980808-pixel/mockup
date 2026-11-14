@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메모 목록 상단 정리 · 비교 시안</title>
+<style>
+/* ── 시안 속 앱 화면 CSS: 실제 앱의 색·글꼴·크기를 소스에서 그대로 옮겨 온다 ── */
+.app{font:14px/1.5 -apple-system,sans-serif;background:#fafafa;color:#222}
+.app .top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e5e5e5;background:#fff}
+.app .top b{font-size:15px;margin-right:auto}
+.app .btn{border:1px solid #d6d6d6;background:#fff;border-radius:6px;padding:5px 10px;font:inherit}
+.app .btn.pri{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.app .ic{width:30px;height:30px;padding:0;display:grid;place-items:center}
+.app .search{flex:1;max-width:220px;border:1px solid #d6d6d6;border-radius:6px;padding:5px 9px;color:#999}
+.app ul{list-style:none;margin:0;padding:6px}
+.app li{padding:9px 10px;border-radius:6px}
+.app li+li{border-top:1px solid #eee}
+.app li small{display:block;color:#888}
+</style>
+</head>
+<body>
+<main class="mk-page">
+
+  <header class="mk-head">
+    <h1>메모 목록 상단 정리</h1>
+    <p>단추 다섯 개를 셋으로 줄이고, 자주 쓰는 검색을 앞으로 꺼냅니다.</p>
+    <p class="mk-meta">2026-11-14 · 비교 시안 · 근거: <code>src/List.tsx:40–88</code></p>
+  </header>
+
+  <!-- 바뀌는 곳 하나 = 섹션 하나. 지금은 실제 화면 그대로, 바뀔 모습에만 뱃지. -->
+  <section class="mk-sec">
+    <h2>1. 상단 막대</h2>
+    <p class="mk-lead">지금은 단추가 다섯 개라 무엇이 중요한지 안 보입니다.</p>
+    <div class="mk-compare">
+      <div class="mk-col" data-label="지금">
+        <div class="mk-frame app">
+          <div class="top"><b>메모</b><button class="btn">정렬</button><button class="btn">보기</button><button class="btn">내보내기</button><button class="btn">휴지통</button><button class="btn pri">새 메모</button></div>
+          <ul><li>회의 메모<small>어제</small></li><li>장보기<small>11-12</small></li></ul>
+        </div>
+      </div>
+      <div class="mk-col" data-label="바뀔 모습">
+        <div class="mk-frame app">
+          <div class="top"><b>메모</b>
+            <span class="search" data-badge="1" data-note="검색 칸을 막대에 바로 둠. 지금은 ⌘F를 눌러야 나옴.">검색</span>
+            <button class="btn ic" data-badge="2" data-note="정렬·보기·내보내기·휴지통을 ⋯ 메뉴 하나로 묶음. 기능은 그대로.">⋯</button>
+            <button class="btn pri">새 메모</button></div>
+          <ul><li>회의 메모<small>어제</small></li><li>장보기<small>11-12</small></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 여러 안을 견줄 때: data-options="묶음 이름" 안에 data-option="안 이름". 「이 안으로」 단추가 저절로 붙는다. -->
+  <section class="mk-sec">
+    <h2>2. ⋯ 메뉴 안 순서</h2>
+    <p class="mk-lead">어느 순서가 손에 맞는지 골라 주세요.</p>
+    <div class="mk-compare" data-options="⋯ 메뉴 순서">
+      <div class="mk-col" data-option="안 A" data-label="안 A · 자주 쓰는 순">
+        <div class="mk-frame app"><ul><li data-badge="3" data-note="정렬을 맨 위로: 하루에 가장 많이 누름(사용 기록 기준).">정렬</li><li>보기</li><li>내보내기</li><li>휴지통</li></ul></div>
+      </div>
+      <div class="mk-col" data-option="안 B" data-label="안 B · 지금 순서 유지">
+        <div class="mk-frame app"><ul><li>정렬</li><li>보기</li><li>내보내기</li><li>휴지통</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-sec mk-ask">
+    <h2>판단 부탁할 것</h2>
+    <ol>
+      <li>2번에서 안 A와 안 B 중 무엇으로 할까요?</li>
+      <li>휴지통도 ⋯ 안에 넣어도 될까요? (지금은 하루 1~2번 씀)</li>
+    </ol>
+  </section>
+
+  <!-- 뱃지 설명 표가 여기에 저절로 생긴다 -->
+  <section class="mk-sec" data-mk-legend></section>
+</main>
+<!-- mockup-kit -->
+</body>
+</html>
